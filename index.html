@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lenos Launcher — Modern, Hızlı ve Modüler Minecraft Başlatıcısı</title>
+  <meta
+    name="description"
+    content="Lenos Launcher: Mojang ve Modrinth API v2 entegrasyonu, otomatik bağımlılık ve Fabric API kurulumu, otomatik Java yönetimi ve Discord RPC destekli modern Minecraft Launcher."
+  />
+  <link rel="icon" type="image/x-icon" href="assets/logo.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="voxel-grid"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="Lenos Launcher Logo" />
+        <div class="brand-text">
+          <span class="brand-title">LENOS <span class="version-pill">v1.0.0</span></span>
+          <span class="brand-sub">LAUNCHER</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#ekranlar">Ekran Görüntüleri</a></li>
+        <li><a href="#ozellikler">Özellikler</a></li>
+        <li><a href="#ekosistem">Mod Yükleyiciler</a></li>
+        <li><a href="#sss">S.S.S.</a></li>
+      </ul>
+
+      <a
+        href="../dist/installer/LenosLauncher-Setup-1.0.0.exe"
+        class="btn btn-gold btn-sm"
+        download
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Windows İçin İndir
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Lenos Launcher v1.0.0 Yayında • Modrinth API v2 &amp; Discord RPC Destekli
+        </div>
+
+        <div class="hero-logo-wrap">
+          <img src="assets/logo.png" alt="Lenos Launcher Altın Taç Logosu" />
+        </div>
+
+        <h1>
+          Minecraft Deneyiminin <br />
+          <span class="gradient-gold">Yeni Kraliyet Standardı.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Sıfır karmaşa, maksimum hız. Gerçek Mojang sürüm motoru, anlık Modrinth mod &amp; mod paketi
+          kurulumu, otomatik bağımlılık çözücü, tek tıkla Java yönetimi ve Discord Rich Presence tek bir
+          modern masaüstü uygulamasında.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            href="../dist/installer/LenosLauncher-Setup-1.0.0.exe"
+            class="btn btn-gold btn-lg"
+            download
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Windows Setup İndir (v1.0.0)
+          </a>
+          <a href="#ekranlar" class="btn btn-ghost btn-lg">
+            Arayüzü İncele
+          </a>
+        </div>
+
+        <p class="hero-meta">
+          <span>Windows 10 / 11 (64-bit)</span> •
+          <span>36,5 MB Kurulum Boyutu</span> •
+          <span>Yönetici İzni Gerektirmez</span>
+        </p>
+
+        <!-- Real Launcher Main Window Showcase -->
+        <div class="hero-showcase-frame">
+          <div class="window-chrome">
+            <div class="window-titlebar">
+              <div class="window-dots">
+                <i></i><i></i><i></i>
+              </div>
+              <span class="window-caption">Lenos Launcher v1.0.0 — Ana Sayfa</span>
+              <span style="width: 42px;"></span>
+            </div>
+            <img
+              src="assets/screenshots/home.png"
+              alt="Lenos Launcher Ana Sayfa Ekran Görüntüsü"
+              data-zoomable
+            />
+          </div>
+        </div>
+
+        <!-- Key Metrics Strip -->
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-value">5 Loader</div>
+            <div class="stat-label">Vanilla • Fabric • Forge • NeoForge • Quilt</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">Modrinth v2</div>
+            <div class="stat-label">Anlık Arama, Sonsuz Kaydırma &amp; .mrpack</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">Otomatik Java</div>
+            <div class="stat-label">Eclipse Temurin JRE 8 / 17 / 21 Kurulumu</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">36,5 MB</div>
+            <div class="stat-label">Hafif, Akıcı ve Asenkron Mimari</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Screenshot Gallery -->
+    <section id="ekranlar">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Arayüz Turu</span>
+          <h2>Her Detayı Oyuncular İçin Tasarlandı</h2>
+          <p>
+            Eski tip karmaşık pencereler yok. Tüm işlemler tek bir modern, koyu Obsidian &amp; Royal Gold
+            arayüz üzerinden akıcı biçimde gerçekleşir.
+          </p>
+        </div>
+
+        <div class="gallery-tabs">
+          <button class="gallery-tab active" data-screen="home">Ana Sayfa</button>
+          <button class="gallery-tab" data-screen="modlar">Modlar (Sonsuz Kaydırma)</button>
+          <button class="gallery-tab" data-screen="library">Kütüphanem</button>
+          <button class="gallery-tab" data-screen="installed">İndirilmiş Modlar</button>
+          <button class="gallery-tab" data-screen="settings">Ayarlar &amp; Discord RPC</button>
+          <button class="gallery-tab" data-screen="splash">Açılış Ekranı</button>
+        </div>
+
+        <div class="gallery-stage">
+          <div class="gallery-preview-wrap">
+            <img
+              id="gallery-image"
+              src="assets/screenshots/home.png"
+              alt="Lenos Launcher Ana Sayfa"
+              data-zoomable
+            />
+          </div>
+          <div class="gallery-caption-bar">
+            <div>
+              <h3 id="gallery-title">Ana Sayfa — Merkezi Kontrol Ekranı</h3>
+              <p id="gallery-desc">
+                Seçili profilini değiştir, tek tıkla OYNA butonuna bas, aktif indirmeleri canlı şeritte izle ve önerilen Modrinth paketlerini keşfet.
+              </p>
+            </div>
+            <span class="zoom-hint">🔍 Büyütmek için görsele tıkla</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features Section -->
+    <section id="ozellikler">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Güçlü Altyapı</span>
+          <h2>Neden Lenos Launcher?</h2>
+          <p>
+            Görsel sadeliğin arkasında paralel indirme motoru, SHA hash doğrulaması, otomatik bağımlılık
+            çözümü ve kesintisiz masaüstü entegrasyonu çalışır.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><path d="M12 22V12"/><path d="M20.5 7L12 12 3.5 7"/>
+              </svg>
+            </div>
+            <h3>Otomatik Bağımlılık &amp; Fabric API</h3>
+            <p>
+              Bir mod indirdiğinde gerekli tüm bağımlılıklar otomatik çözülür ve kurulur. Yeni bir Fabric
+              profili açtığında <strong>Fabric API</strong> kendiliğinden hazır gelir.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <h3>Enter'sız Arama &amp; Sonsuz Kaydırma</h3>
+            <p>
+              Modlar sekmesinde yazmaya başladığın anda sonuçlar filtrelenir. Sayfa numaralarıyla uğraşmadan
+              aşağı kaydırarak tüm Modrinth arşivini gezebilir, karttan tek tıkla kurup silebilirsin.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+              </svg>
+            </div>
+            <h3>Tek Tıkla .mrpack Mod Paketleri</h3>
+            <p>
+              Modrinth mod paketlerini kendi bağımsız klasörüne kurar; Minecraft sürümünü, mod yükleyiciyi,
+              shaderları, kaynak paketlerini ve özel yapılandırmaları otomatik yerleştirir.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+              </svg>
+            </div>
+            <h3>Akıllı Java Algılama &amp; Kurulum</h3>
+            <p>
+              Minecraft 1.12.2 için Java 8, 1.20.1 için Java 17, 1.21.4+ için Java 21 gereksinimini otomatik
+              kontrol eder; bilgisayarında yoksa uyumlu Eclipse Temurin JRE'yi kendisi indirir.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <h3>Microsoft OAuth &amp; Çevrimdışı Hesap</h3>
+            <p>
+              Resmi Microsoft Device Code girişiyle parolan hiç saklanmadan güvenle bağlan veya tek oyunculu /
+              LAN dünyalar için standart UUID v3 çevrimdışı hesap oluştur. Sol altta oyuncu skin kafan görünür.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <h3>Discord RPC &amp; Sistem Tepsisi</h3>
+            <p>
+              Discord profilinde hangi sekmeyi incelediğini veya hangi Minecraft sürümünde oynadığını canlı
+              gösterir. Oyun açıldığında sistem tepsisine küçülür, kapandığında kaldığın sekmeden geri döner.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem & Splash Split Showcase -->
+    <section id="ekosistem">
+      <div class="container">
+        <div class="loaders-banner">
+          <div class="loaders-copy">
+            <span class="eyebrow">Tam Uyumluluk</span>
+            <h3>Tüm Modern Mod Yükleyiciler Tek Çatı Altında</h3>
+            <p>
+              Mojang'ın resmi sürüm manifestosundan en eski Alpha/Beta sürümlerinden en güncel Release ve
+              Snapshot sürümlerine kadar paralel indirme ve SHA-1 dosya doğrulama desteği.
+            </p>
+          </div>
+          <div class="loader-pills">
+            <span class="loader-pill pill-vanilla">Vanilla</span>
+            <span class="loader-pill pill-fabric">Fabric</span>
+            <span class="loader-pill pill-forge">Forge</span>
+            <span class="loader-pill pill-neoforge">NeoForge</span>
+            <span class="loader-pill pill-quilt">Quilt</span>
+          </div>
+        </div>
+
+        <div class="split-showcase" style="margin-top: 64px;">
+          <div class="split-card">
+            <img
+              src="assets/screenshots/modlar.png"
+              alt="Lenos Launcher Modlar ve İndirildi Durumu"
+              data-zoomable
+            />
+          </div>
+          <div>
+            <span class="eyebrow">Akıcı Deneyim</span>
+            <h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 14px;">
+              Ne İndi, Ne Güncellendi Anında Gör
+            </h2>
+            <p style="color: var(--text-secondary);">
+              Mod kartları üzerinde belirsizliğe yer yok: indirme sırasında <strong>İndiriliyor...</strong>,
+              tamamlandığında yeşil <strong>✓ İndirildi</strong> rozeti ve hemen yanında tek tıkla
+              <strong>Sil</strong> butonu yer alır.
+            </p>
+            <ul class="check-list">
+              <li>
+                <span class="check-badge">✓</span>
+                <span>Uyumsuz mod sürümü veya yanlış mod loader seçildiğinde kurulum otomatik engellenir ve sade Türkçe çözüm önerisi sunulur.</span>
+              </li>
+              <li>
+                <span class="check-badge">✓</span>
+                <span><strong>İndirilmiş Modlar</strong> sekmesinden tüm modlarını tek tıkla tarayıp toplu olarak güncelleyebilirsin.</span>
+              </li>
+              <li>
+                <span class="check-badge">✓</span>
+                <span>Arayüz hiçbir indirme veya kurulum sırasında donmaz; arka plan asenkron motoru tam hız çalışır.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="sss">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Merak Edilenler</span>
+          <h2>Sıkça Sorulan Sorular</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question">
+              Bir mod paketindeki değişiklik diğer profillerimi etkiler mi?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Hayır. Lenos Launcher'da oluşturulan her profil ve indirilen her mod paketi kendi izole
+              dizininde (mods, config, saves, shaderpacks, resourcepacks) tutulur. Bir profilde yaptığın
+              değişiklik diğerlerini asla etkilemez.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Bilgisayarımda Java yüklü değilse ne olur?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Hiçbir şey yapmana gerek kalmaz. Lenos Launcher seçtiğin Minecraft sürümünün hangi Java
+              sürümüne (Java 8, 17 veya 21) ihtiyaç duyduğunu otomatik tespit eder ve uyumlu Eclipse Temurin
+              JRE paketini güvenli biçimde indirip kendi çalışma alanına kurar.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Hem Microsoft hesabı hem de Çevrimdışı (Offline) hesap kullanabilir miyim?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Evet. Resmi Microsoft OAuth 2.0 (Device Code) akışıyla tüm resmi sunucularda oynayabilir ya da
+              tek oyunculu dünyalar, LAN ve online-mode=false sunucular için parola gerektirmeyen standart
+              UUID v3 çevrimdışı hesap ekleyip hesaplar arasında tek tıkla geçiş yapabilirsin.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Discord Rich Presence ve sistem tepsisi küçültme kapatılabilir mi?
+              <span class="icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Evet. Ayarlar sayfasındaki "Discord Rich Presence &amp; Sistem Tepsisi" kartından hem Discord
+              durum paylaşımını hem de oyun açıldığında sistem tepsisine küçülme özelliğini istediğin an
+              açıp kapatabilirsin.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Download CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <img src="assets/logo.png" alt="Lenos Launcher" />
+          <h2>Hemen İndir, Saniyeler İçinde Oyuna Gir</h2>
+          <p>
+            Lenos Launcher v1.0.0 kurulum sihirbazı yönetici izni gerektirmez, Türkçe arayüzle saniyeler
+            içinde kurulur.
+          </p>
+          <a
+            href="../dist/installer/LenosLauncher-Setup-1.0.0.exe"
+            class="btn btn-gold btn-lg"
+            download
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            LenosLauncher-Setup-1.0.0.exe İndir (36,5 MB)
+          </a>
+
+          <div class="hash-box">
+            <span>SHA-256:</span>
+            <code id="sha-value">6E3910D6795908510EF05E504464D614DCD7DD1D4F8915FF32EEBF1791087D82</code>
+            <button type="button" class="copy-btn" id="copy-sha-btn">Kopyala</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/logo.png" alt="Lenos" style="width: 26px; height: 26px;" />
+        <span><strong>Lenos Launcher</strong> v1.0.0 • Modern Minecraft Başlatıcısı</span>
+      </div>
+      <div>
+        Minecraft, Mojang Studios'un ticari markasıdır. Lenos Launcher bağımsız bir topluluk projesidir.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Kapat">&times;</button>
+    <img id="lightbox-img" src="" alt="Ekran Görüntüsü" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
