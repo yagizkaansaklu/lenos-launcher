@@ -1,5 +1,20 @@
 // Lenos Launcher Promotional Website Interactive Controller
 
+// GitHub repository slug ("owner/repo") for /releases/latest redirects.
+// Automatically adapts if hosted on <owner>.github.io/<repo>/.
+const DEFAULT_GITHUB_REPO = "yagizkaansaklu/lenos-launcher";
+
+function resolveGitHubRepo() {
+  const host = window.location.hostname || "";
+  if (host.endsWith(".github.io")) {
+    const owner = host.replace(".github.io", "");
+    const pathParts = window.location.pathname.split("/").filter(Boolean);
+    const repo = pathParts[0] || "lenos-launcher";
+    return `${owner}/${repo}`;
+  }
+  return DEFAULT_GITHUB_REPO;
+}
+
 const GALLERY_SCREENS = [
   {
     key: "home",
@@ -40,6 +55,13 @@ const GALLERY_SCREENS = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
+  // 0. Bind all download buttons to GitHub Releases -> /releases/latest
+  const repoSlug = resolveGitHubRepo();
+  const latestReleaseUrl = `https://github.com/${repoSlug}/releases/latest`;
+  document.querySelectorAll("[data-github-latest]").forEach((link) => {
+    link.setAttribute("href", latestReleaseUrl);
+  });
+
   // 1. Screenshot Gallery Tabs
   const tabButtons = document.querySelectorAll(".gallery-tab");
   const previewImg = document.getElementById("gallery-image");
