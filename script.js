@@ -36,8 +36,8 @@ const GALLERY_SCREENS = [
   },
   {
     key: "installed",
-    title: "İndirilmiş Modlar — Güncelleme & Yönetim",
-    desc: "Yüklü modları tek tıkla etkinleştir veya devre dışı bırak, bağımlılık sayılarını gör ve SHA-512 hash kontrolüyle toplu güncelle.",
+    title: "İndirilmiş Modlar — Şalter Kontrolü & Toplu Güncelleme",
+    desc: "Yüklü modları modern şalter ile tek tıkla aç/kapat, bağımlılık sayılarını gör ve SHA-512 hash kontrolüyle toplu güncelle.",
     src: "assets/screenshots/installed_mods.png",
   },
   {
