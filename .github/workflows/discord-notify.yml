@@ -39,9 +39,18 @@ jobs:
           if not webhook.startswith("https://discord.com/api/webhooks/"):
               raise ValueError("Webhook URL formatı geçersiz!")
 
-          message = os.environ.get("MESSAGE", "Yeni commit gönderildi.")
+          role_id = "1467509031907102751"
+
+          message = os.environ.get(
+              "MESSAGE",
+              "Yeni commit gönderildi."
+          )
 
           data = {
+              "content": f"<@&{role_id}>",
+              "allowed_mentions": {
+                  "roles": [role_id]
+              },
               "username": "Lenos Launcher",
               "embeds": [
                   {
@@ -75,12 +84,12 @@ jobs:
                       ],
                       "footer": {
                           "text": "Lenos Launcher • GitHub Automation"
-                      },
+                      }
                   }
               ]
           }
 
-          request = urllib.request.Request(
+          req = urllib.request.Request(
               webhook + "?wait=true",
               data=json.dumps(data).encode("utf-8"),
               headers={
@@ -91,7 +100,7 @@ jobs:
           )
 
           try:
-              with urllib.request.urlopen(request, timeout=20) as response:
+              with urllib.request.urlopen(req, timeout=20) as response:
                   print("SUCCESS:", response.status)
                   print("Discord notification sent!")
 
