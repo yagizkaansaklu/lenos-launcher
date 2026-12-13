@@ -1,0 +1,49 @@
+name: Discord Commit Notification
+
+on:
+  push:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Discord Notification
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          AUTHOR: ${{ github.actor }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          COMMIT: ${{ github.event.head_commit.url }}
+          SHA: ${{ github.event.head_commit.id }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import urllib.request
+
+          data = {
+              "embeds": [{
+                  "title": "🚀 Yeni Commit Gönderildi!",
+                  "description": os.environ["MESSAGE"][:4000],
+                  "color": 5793266,
+                  "fields": [
+                      {"name": "Repository", "value": os.environ["REPO"], "inline": True},
+                      {"name": "Branch", "value": os.environ["BRANCH"], "inline": True},
+                      {"name": "Author", "value": os.environ["AUTHOR"], "inline": True},
+                      {"name": "Commit", "value": f"[{os.environ['SHA'][:7]}]({os.environ['COMMIT']})", "inline": True}
+                  ],
+                  "footer": {"text": "GitHub Automation"}
+              }]
+          }
+
+          req = urllib.request.Request(
+              os.environ["WEBHOOK_URL"],
+              data=json.dumps(data).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+
+          urllib.request.urlopen(req)
+          PY
