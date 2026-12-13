@@ -1,7 +1,13 @@
+
 name: Discord Commit Notification
 
 on:
   push:
+    branches:
+      - "**"
+
+permissions:
+  contents: read
 
 jobs:
   notify:
@@ -17,33 +23,88 @@ jobs:
           MESSAGE: ${{ github.event.head_commit.message }}
           COMMIT: ${{ github.event.head_commit.url }}
           SHA: ${{ github.event.head_commit.id }}
+
         run: |
           python - <<'PY'
           import os
           import json
           import urllib.request
+          import urllib.error
+
+          webhook = os.environ.get("WEBHOOK_URL", "").strip()
+
+          if not webhook:
+              raise ValueError("DISCORD_WEBHOOK secret bulunamadı!")
+
+          if not webhook.startswith("https://discord.com/api/webhooks/"):
+              raise ValueError("Webhook URL formatı geçersiz!")
+
+          message = os.environ.get("MESSAGE", "Yeni commit gönderildi.")
 
           data = {
-              "embeds": [{
-                  "title": "🚀 Yeni Commit Gönderildi!",
-                  "description": os.environ["MESSAGE"][:4000],
-                  "color": 5793266,
-                  "fields": [
-                      {"name": "Repository", "value": os.environ["REPO"], "inline": True},
-                      {"name": "Branch", "value": os.environ["BRANCH"], "inline": True},
-                      {"name": "Author", "value": os.environ["AUTHOR"], "inline": True},
-                      {"name": "Commit", "value": f"[{os.environ['SHA'][:7]}]({os.environ['COMMIT']})", "inline": True}
-                  ],
-                  "footer": {"text": "GitHub Automation"}
-              }]
+              "username": "Lenos Launcher",
+              "embeds": [
+                  {
+                      "title": "🚀 Yeni Commit Gönderildi!",
+                      "description": message[:4000],
+                      "color": 5793266,
+                      "fields": [
+                          {
+                              "name": "📁 Repository",
+                              "value": os.environ["REPO"],
+                              "inline": True
+                          },
+                          {
+                              "name": "🌿 Branch",
+                              "value": os.environ["BRANCH"],
+                              "inline": True
+                          },
+                          {
+                              "name": "👤 Author",
+                              "value": os.environ["AUTHOR"],
+                              "inline": True
+                          },
+                          {
+                              "name": "🔖 Commit",
+                              "value": (
+                                  f"[{os.environ['SHA'][:7]}]"
+                                  f"({os.environ['COMMIT']})"
+                              ),
+                              "inline": True
+                          }
+                      ],
+                      "footer": {
+                          "text": "Lenos Launcher • GitHub Automation"
+                      },
+                  }
+              ]
           }
 
-          req = urllib.request.Request(
-              os.environ["WEBHOOK_URL"],
-              data=json.dumps(data).encode(),
-              headers={"Content-Type": "application/json"},
+          request = urllib.request.Request(
+              webhook + "?wait=true",
+              data=json.dumps(data).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "LenosLauncher-GitHub-Actions"
+              },
               method="POST"
           )
 
-          urllib.request.urlopen(req)
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  print("SUCCESS:", response.status)
+                  print("Discord notification sent!")
+
+          except urllib.error.HTTPError as error:
+              print("HTTP ERROR:", error.code)
+              print(
+                  "DISCORD RESPONSE:",
+                  error.read().decode("utf-8", errors="replace")
+              )
+              raise
+
+          except urllib.error.URLError as error:
+              print("CONNECTION ERROR:", error.reason)
+              raise
+
           PY
