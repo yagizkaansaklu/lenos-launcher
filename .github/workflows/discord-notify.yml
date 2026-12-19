@@ -1,10 +1,12 @@
 
-name: Discord Commit Notification
+name: Lenos Launcher Discord Bildirimleri
 
 on:
   push:
     branches:
       - "**"
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -14,15 +16,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Send Discord Notification
+      - name: Discord Bildirimi Gönder
         env:
           WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK }}
           REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
           AUTHOR: ${{ github.actor }}
+          EVENT: ${{ github.event_name }}
           MESSAGE: ${{ github.event.head_commit.message }}
           COMMIT: ${{ github.event.head_commit.url }}
           SHA: ${{ github.event.head_commit.id }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+          ROLE_ID: "1467509031907102751"
 
         run: |
           python - <<'PY'
@@ -39,59 +47,128 @@ jobs:
           if not webhook.startswith("https://discord.com/api/webhooks/"):
               raise ValueError("Webhook URL formatı geçersiz!")
 
-          role_id = "1467509031907102751"
+          role = os.environ["ROLE_ID"]
+          repo = os.environ["REPO"]
+          website = "https://yagizkaansaklu.xyz/lenos-launcher"
+          releases = f"https://github.com/{repo}/releases/latest"
 
-          message = os.environ.get(
-              "MESSAGE",
-              "Yeni commit gönderildi."
-          )
+          event = os.environ["EVENT"]
 
-          data = {
-              "content": f"<@&{role_id}>",
-              "allowed_mentions": {
-                  "roles": [role_id]
-              },
-              "username": "Lenos Launcher",
-              "embeds": [
-                  {
-                      "title": "🚀 Yeni Commit Gönderildi!",
-                      "description": message[:4000],
+          if event == "release":
+              tag = os.environ.get("RELEASE_TAG", "Bilinmiyor")
+              name = os.environ.get("RELEASE_NAME", "").strip()
+              version = tag.lstrip("vV")
+              description = os.environ.get("RELEASE_BODY", "").strip()
+
+              if not description:
+                  description = "Yeni sürümümüz kullanıma sunuldu!"
+
+              data = {
+                  "content": f"<@&{role}>",
+                  "allowed_mentions": {
+                      "parse": [],
+                      "roles": [role]
+                  },
+                  "username": "Lenos Launcher",
+                  "embeds": [{
+                      "title": "🚀 YENİ SÜRÜM YAYINLANDI!",
+                      "description": (
+                          f"# {version}\n\n"
+                          f"**{name or 'Lenos Launcher'}**\n\n"
+                          f"{description[:2500]}"
+                      ),
                       "color": 5793266,
                       "fields": [
                           {
+                              "name": "📦 Sürüm",
+                              "value": f"**`{tag}`**",
+                              "inline": True
+                          },
+                          {
                               "name": "📁 Repository",
-                              "value": os.environ["REPO"],
+                              "value": repo,
                               "inline": True
                           },
                           {
-                              "name": "🌿 Branch",
-                              "value": os.environ["BRANCH"],
-                              "inline": True
-                          },
-                          {
-                              "name": "👤 Author",
-                              "value": os.environ["AUTHOR"],
-                              "inline": True
-                          },
-                          {
-                              "name": "🔖 Commit",
-                              "value": (
-                                  f"[{os.environ['SHA'][:7]}]"
-                                  f"({os.environ['COMMIT']})"
-                              ),
+                              "name": "📢 Yayın",
+                              "value": "[Release sayfası](" + os.environ["RELEASE_URL"] + ")",
                               "inline": True
                           }
                       ],
                       "footer": {
-                          "text": "Lenos Launcher • GitHub Automation"
+                          "text": "Lenos Launcher • Resmî Sürüm Duyurusu"
                       }
-                  }
-              ]
-          }
+                  }],
+                  "components": [{
+                      "type": 1,
+                      "components": [
+                          {
+                              "type": 2,
+                              "style": 5,
+                              "label": "Son Sürümü İndir",
+                              "url": releases,
+                              "emoji": {"name": "⬇️"}
+                          },
+                          {
+                              "type": 2,
+                              "style": 5,
+                              "label": "Web Sitesi",
+                              "url": website,
+                              "emoji": {"name": "🌐"}
+                          }
+                      ]
+                  }]
+              }
+
+          else:
+              message = os.environ.get("MESSAGE", "").strip()
+              commit = os.environ.get("COMMIT", "")
+              sha = os.environ.get("SHA", "")
+              branch = os.environ.get("BRANCH", "")
+              author = os.environ.get("AUTHOR", "")
+
+              data = {
+                  "content": f"<@&{role}>",
+                  "allowed_mentions": {
+                      "parse": [],
+                      "roles": [role]
+                  },
+                  "username": "Lenos Launcher",
+                  "embeds": [{
+                      "title": "🛠️ Yeni Commit Gönderildi!",
+                      "description": message[:4000] or "Yeni commit gönderildi.",
+                      "color": 5793266,
+                      "fields": [
+                          {
+                              "name": "📁 Repository",
+                              "value": repo,
+                              "inline": True
+                          },
+                          {
+                              "name": "🌿 Dal",
+                              "value": branch,
+                              "inline": True
+                          },
+                          {
+                              "name": "👤 Geliştirici",
+                              "value": author,
+                              "inline": True
+                          },
+                          {
+                              "name": "🔖 Commit",
+                              "value": f"[{sha[:7]}]({commit})",
+                              "inline": True
+                          }
+                      ],
+                      "footer": {
+                          "text": "Lenos Launcher • GitHub Otomasyonu"
+                      }
+                  }]
+              }
 
           req = urllib.request.Request(
               webhook + "?wait=true",
-              data=json.dumps(data).encode("utf-8"),
+              data=json.dumps(data, ensure_ascii=False).encode("utf-8"),
               headers={
                   "Content-Type": "application/json",
                   "User-Agent": "LenosLauncher-GitHub-Actions"
@@ -101,19 +178,15 @@ jobs:
 
           try:
               with urllib.request.urlopen(req, timeout=20) as response:
-                  print("SUCCESS:", response.status)
-                  print("Discord notification sent!")
+                  print("BAŞARILI:", response.status)
+                  print("Discord bildirimi gönderildi!")
 
           except urllib.error.HTTPError as error:
-              print("HTTP ERROR:", error.code)
-              print(
-                  "DISCORD RESPONSE:",
-                  error.read().decode("utf-8", errors="replace")
-              )
+              print("HTTP HATASI:", error.code)
+              print(error.read().decode("utf-8", errors="replace"))
               raise
 
           except urllib.error.URLError as error:
-              print("CONNECTION ERROR:", error.reason)
+              print("BAĞLANTI HATASI:", error.reason)
               raise
-
           PY
