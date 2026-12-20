@@ -1,7 +1,5 @@
 // Lenos Launcher Promotional Website Interactive Controller
 
-// GitHub repository slug ("owner/repo") for /releases/latest redirects.
-// Automatically adapts if hosted on <owner>.github.io/<repo>/.
 const DEFAULT_GITHUB_REPO = "yagizkaansaklu/lenos-launcher";
 
 function resolveGitHubRepo() {
@@ -19,7 +17,7 @@ const GALLERY_SCREENS = [
   {
     key: "home",
     title: "Ana Sayfa — Merkezi Kontrol Ekranı",
-    desc: "Seçili profilini değiştir, tek tıkla OYNA butonuna bas, aktif indirmeleri canlı şeritte izle ve önerilen Modrinth paketlerini keşfet.",
+    desc: "Seçili profilini değiştir, tek tıkla OYNA butonuna bas, son oynanan profillerini gör ve önerilen Modrinth paketlerini keşfet.",
     src: "assets/screenshots/home.png",
   },
   {
@@ -37,8 +35,20 @@ const GALLERY_SCREENS = [
   {
     key: "installed",
     title: "İndirilmiş Modlar — Şalter Kontrolü & Toplu Güncelleme",
-    desc: "Yüklü modları modern şalter ile tek tıkla aç/kapat, bağımlılık sayılarını gör ve SHA-512 hash kontrolüyle toplu güncelle.",
+    desc: "Yüklü modları modern şalter ile tek tıkla aç/kapat, bağımlılık sayılarını gör ve tek butonla toplu güncelle.",
     src: "assets/screenshots/installed_mods.png",
+  },
+  {
+    key: "create",
+    title: "Sürüm Oluştur — Tüm Yükleyiciler Tek Ekranda",
+    desc: "Vanilla, Fabric, Forge, NeoForge, OptiFine veya Quilt seçerek saniyeler içinde yeni profil oluştur; RAM ve Java ayarlarını profil bazlı özelleştir.",
+    src: "assets/screenshots/create_profile.png",
+  },
+  {
+    key: "accounts",
+    title: "Hesaplar — Sade & Hızlı Hesap Geçişi",
+    desc: "Üstten tek tıkla yeni oyuncu ekle, skin kafalarıyla hesaplarını gör ve satıra tıklayarak anında geçiş yap.",
+    src: "assets/screenshots/accounts.png",
   },
   {
     key: "settings",
@@ -49,17 +59,103 @@ const GALLERY_SCREENS = [
   {
     key: "splash",
     title: "Açılış Ekranı — Hızlı & Modern Başlangıç",
-    desc: "Çerçevesiz Obsidian & Royal Gold açılış ekranı başlangıçta Java çalışma zamanlarını ve veritabanını saniyeler içinde hazırlar.",
+    desc: "Sade Obsidian & Royal Gold açılış ekranı başlangıçta güncellemeleri, Java çalışma zamanlarını ve profillerini saniyeler içinde hazırlar.",
     src: "assets/screenshots/splash.png",
   },
 ];
 
+let cachedExeUrl = null;
+let exeFetchPromise = null;
+
+async function resolveLatestExeDownloadUrl(repoSlug) {
+  if (cachedExeUrl) return cachedExeUrl;
+  if (exeFetchPromise) return exeFetchPromise;
+
+  const apiUrl = `https://api.github.com/repos/${repoSlug}/releases/latest`;
+  exeFetchPromise = fetch(apiUrl, {
+    headers: { Accept: "application/vnd.github+json" },
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((release) => {
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const exeAsset =
+        assets.find(
+          (a) =>
+            typeof a.name === "string" &&
+            a.name.toLowerCase().endsWith(".exe") &&
+            a.browser_download_url
+        ) ||
+        assets.find((a) => a.browser_download_url);
+
+      if (exeAsset && exeAsset.browser_download_url) {
+        cachedExeUrl = exeAsset.browser_download_url;
+        return cachedExeUrl;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => {
+      exeFetchPromise = null;
+    });
+
+  return exeFetchPromise;
+}
+
+function triggerDirectDownload(url) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.setAttribute("download", "");
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => a.remove(), 1000);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  // 0. Bind all download buttons to GitHub Releases -> /releases/latest
+  // 0. Pre-resolve the latest Windows .exe direct download URL (never redirects to releases page when available)
   const repoSlug = resolveGitHubRepo();
-  const latestReleaseUrl = `https://github.com/${repoSlug}/releases/latest`;
-  document.querySelectorAll("[data-github-latest]").forEach((link) => {
-    link.setAttribute("href", latestReleaseUrl);
+  const fallbackReleaseUrl = `https://github.com/${repoSlug}/releases/latest`;
+  const downloadButtons = document.querySelectorAll("[data-direct-download]");
+
+  resolveLatestExeDownloadUrl(repoSlug).then((exeUrl) => {
+    if (exeUrl) {
+      downloadButtons.forEach((btn) => {
+        btn.setAttribute("href", exeUrl);
+        btn.setAttribute("download", "");
+      });
+    }
+  });
+
+  downloadButtons.forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const labelEl = btn.querySelector("[data-dl-label]");
+      const originalText = labelEl ? labelEl.textContent : "Windows İçin İndir";
+
+      if (cachedExeUrl) {
+        triggerDirectDownload(cachedExeUrl);
+        return;
+      }
+
+      if (labelEl) labelEl.textContent = "İndirme Başlatılıyor...";
+      btn.style.pointerEvents = "none";
+      const exeUrl = await resolveLatestExeDownloadUrl(repoSlug);
+      btn.style.pointerEvents = "";
+      if (labelEl) labelEl.textContent = originalText;
+
+      if (exeUrl) {
+        downloadButtons.forEach((b) => {
+          b.setAttribute("href", exeUrl);
+          b.setAttribute("download", "");
+        });
+        triggerDirectDownload(exeUrl);
+      } else {
+        window.location.href = fallbackReleaseUrl;
+      }
+    });
   });
 
   // 1. Screenshot Gallery Tabs
@@ -126,22 +222,4 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!isOpen) parent.classList.add("open");
     });
   });
-
-  // 4. Copy SHA-256 Checksum Button
-  const copyBtn = document.getElementById("copy-sha-btn");
-  const shaCode = document.getElementById("sha-value");
-  if (copyBtn && shaCode) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(shaCode.textContent.trim());
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = "Kopyalandı!";
-        setTimeout(() => {
-          copyBtn.textContent = prev;
-        }, 1800);
-      } catch {
-        // Fallback selection
-      }
-    });
-  }
 });
