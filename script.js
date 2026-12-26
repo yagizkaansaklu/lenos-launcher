@@ -13,6 +13,30 @@ function resolveGitHubRepo() {
   return DEFAULT_GITHUB_REPO;
 }
 
+function detectVisitorPlatform() {
+  const ua = (navigator.userAgent || "").toLowerCase();
+  const platform = (navigator.platform || "").toLowerCase();
+  if (ua.includes("mac") || platform.includes("mac")) {
+    return "mac";
+  }
+  if ((ua.includes("linux") || platform.includes("linux")) && !ua.includes("android")) {
+    return "linux";
+  }
+  return "win";
+}
+
+const PRIMARY_LABELS = {
+  win: "Windows İçin İndir",
+  mac: "macOS İçin İndir",
+  linux: "Linux İçin İndir",
+};
+
+const AUTO_TARGET_MAP = {
+  win: "win",
+  mac: "mac_arm64",
+  linux: "linux_appimage",
+};
+
 const GALLERY_SCREENS = [
   {
     key: "home",
@@ -64,15 +88,52 @@ const GALLERY_SCREENS = [
   },
 ];
 
-let cachedExeUrl = null;
-let exeFetchPromise = null;
+let cachedAssetMap = null;
+let assetsFetchPromise = null;
 
-async function resolveLatestExeDownloadUrl(repoSlug) {
-  if (cachedExeUrl) return cachedExeUrl;
-  if (exeFetchPromise) return exeFetchPromise;
+function mapReleaseAssets(assets) {
+  const usable = (Array.isArray(assets) ? assets : []).filter(
+    (a) =>
+      a &&
+      typeof a.name === "string" &&
+      a.browser_download_url &&
+      !a.name.toLowerCase().endsWith(".sha256")
+  );
+
+  const findBy = (pred) => {
+    const match = usable.find((a) => pred(a.name.toLowerCase()));
+    return match ? match.browser_download_url : null;
+  };
+
+  const win = findBy((n) => n.endsWith(".exe"));
+  const macArm64 =
+    findBy((n) => n.endsWith(".dmg") && (n.includes("arm64") || n.includes("aarch64"))) ||
+    findBy((n) => n.endsWith(".dmg"));
+  const macX64 =
+    findBy((n) => n.endsWith(".dmg") && (n.includes("x64") || n.includes("x86_64") || n.includes("intel"))) ||
+    macArm64;
+  const linuxAppImage =
+    findBy((n) => n.endsWith(".appimage")) ||
+    findBy((n) => n.endsWith(".tar.gz") && n.includes("linux"));
+  const linuxTar =
+    findBy((n) => n.endsWith(".tar.gz") && n.includes("linux")) ||
+    linuxAppImage;
+
+  return {
+    win,
+    mac_arm64: macArm64,
+    mac_x64: macX64,
+    linux_appimage: linuxAppImage,
+    linux_tar: linuxTar,
+  };
+}
+
+async function resolveLatestPlatformAssets(repoSlug) {
+  if (cachedAssetMap) return cachedAssetMap;
+  if (assetsFetchPromise) return assetsFetchPromise;
 
   const apiUrl = `https://api.github.com/repos/${repoSlug}/releases/latest`;
-  exeFetchPromise = fetch(apiUrl, {
+  assetsFetchPromise = fetch(apiUrl, {
     headers: { Accept: "application/vnd.github+json" },
   })
     .then((res) => {
@@ -80,28 +141,15 @@ async function resolveLatestExeDownloadUrl(repoSlug) {
       return res.json();
     })
     .then((release) => {
-      const assets = Array.isArray(release.assets) ? release.assets : [];
-      const exeAsset =
-        assets.find(
-          (a) =>
-            typeof a.name === "string" &&
-            a.name.toLowerCase().endsWith(".exe") &&
-            a.browser_download_url
-        ) ||
-        assets.find((a) => a.browser_download_url);
-
-      if (exeAsset && exeAsset.browser_download_url) {
-        cachedExeUrl = exeAsset.browser_download_url;
-        return cachedExeUrl;
-      }
-      return null;
+      cachedAssetMap = mapReleaseAssets(release.assets);
+      return cachedAssetMap;
     })
     .catch(() => null)
     .finally(() => {
-      exeFetchPromise = null;
+      assetsFetchPromise = null;
     });
 
-  return exeFetchPromise;
+  return assetsFetchPromise;
 }
 
 function triggerDirectDownload(url) {
@@ -115,43 +163,65 @@ function triggerDirectDownload(url) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 0. Pre-resolve the latest Windows .exe direct download URL (never redirects to releases page when available)
   const repoSlug = resolveGitHubRepo();
   const fallbackReleaseUrl = `https://github.com/${repoSlug}/releases/latest`;
-  const downloadButtons = document.querySelectorAll("[data-direct-download]");
+  const visitorOs = detectVisitorPlatform();
 
-  resolveLatestExeDownloadUrl(repoSlug).then((exeUrl) => {
-    if (exeUrl) {
-      downloadButtons.forEach((btn) => {
-        btn.setAttribute("href", exeUrl);
-        btn.setAttribute("download", "");
-      });
-    }
+  // Highlight visitor's detected OS pill & card, and set auto-detected primary CTA labels
+  document.querySelectorAll(`[data-os-pill="${visitorOs}"], [data-os-card="${visitorOs}"]`).forEach((el) => {
+    el.classList.add("is-detected");
+  });
+  document.querySelectorAll('[data-direct-download="auto"] [data-dl-label]').forEach((lbl) => {
+    lbl.textContent = PRIMARY_LABELS[visitorOs] || PRIMARY_LABELS.win;
   });
 
-  downloadButtons.forEach((btn) => {
+  const downloadLinks = document.querySelectorAll("[data-direct-download]");
+
+  const getTargetKey = (el) => {
+    const raw = (el.getAttribute("data-direct-download") || "auto").trim();
+    if (!raw || raw === "auto") {
+      return AUTO_TARGET_MAP[visitorOs] || "win";
+    }
+    return raw;
+  };
+
+  const applyResolvedUrls = (assetMap) => {
+    if (!assetMap) return;
+    downloadLinks.forEach((btn) => {
+      const targetUrl = assetMap[getTargetKey(btn)];
+      if (targetUrl) {
+        btn.setAttribute("href", targetUrl);
+        btn.setAttribute("download", "");
+      }
+    });
+  };
+
+  // Pre-resolve all platform direct download URLs from latest release
+  resolveLatestPlatformAssets(repoSlug).then(applyResolvedUrls);
+
+  downloadLinks.forEach((btn) => {
     btn.addEventListener("click", async (e) => {
       e.preventDefault();
+      const targetKey = getTargetKey(btn);
       const labelEl = btn.querySelector("[data-dl-label]");
-      const originalText = labelEl ? labelEl.textContent : "Windows İçin İndir";
+      const originalText = labelEl ? labelEl.textContent : "";
 
-      if (cachedExeUrl) {
-        triggerDirectDownload(cachedExeUrl);
+      if (cachedAssetMap && cachedAssetMap[targetKey]) {
+        triggerDirectDownload(cachedAssetMap[targetKey]);
         return;
       }
 
       if (labelEl) labelEl.textContent = "İndirme Başlatılıyor...";
       btn.style.pointerEvents = "none";
-      const exeUrl = await resolveLatestExeDownloadUrl(repoSlug);
+      const assetMap = await resolveLatestPlatformAssets(repoSlug);
       btn.style.pointerEvents = "";
       if (labelEl) labelEl.textContent = originalText;
 
-      if (exeUrl) {
-        downloadButtons.forEach((b) => {
-          b.setAttribute("href", exeUrl);
-          b.setAttribute("download", "");
-        });
-        triggerDirectDownload(exeUrl);
+      if (assetMap) applyResolvedUrls(assetMap);
+
+      const url = assetMap ? assetMap[targetKey] : null;
+      if (url) {
+        triggerDirectDownload(url);
       } else {
         window.location.href = fallbackReleaseUrl;
       }

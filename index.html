@@ -57,7 +57,7 @@
         <a
           href="#indir"
           class="btn btn-gold btn-sm"
-          data-direct-download
+          data-direct-download="auto"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -98,7 +98,7 @@
           <a
             href="#indir"
             class="btn btn-gold btn-lg"
-            data-direct-download
+            data-direct-download="auto"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -123,10 +123,43 @@
           </a>
         </div>
 
+        <div class="platform-strip" aria-label="Platform İndirme Seçenekleri">
+          <a href="#indir" class="platform-pill" data-direct-download="win" data-os-pill="win">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.55 10.6 4.5v7.15H3V5.55zm8.6-1.18L21 3v8.65h-9.4V4.37zM3 12.55h7.6v7.12L3 18.6v-6.05zm8.6 0H21V21l-9.4-1.33v-7.12z"/>
+            </svg>
+            <span data-dl-label>Windows (.exe)</span>
+          </a>
+          <a href="#indir" class="platform-pill" data-direct-download="mac_arm64" data-os-pill="mac">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.54 2.88-1.36z"/>
+            </svg>
+            <span data-dl-label>macOS Apple Silicon (.dmg)</span>
+          </a>
+          <a href="#indir" class="platform-pill" data-direct-download="mac_x64" data-os-pill="mac_x64">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.54 2.88-1.36z"/>
+            </svg>
+            <span data-dl-label>macOS Intel (.dmg)</span>
+          </a>
+          <a href="#indir" class="platform-pill" data-direct-download="linux_appimage" data-os-pill="linux">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            <span data-dl-label>Linux (.AppImage)</span>
+          </a>
+          <a href="#indir" class="platform-pill" data-direct-download="linux_tar" data-os-pill="linux_tar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+            </svg>
+            <span data-dl-label>Linux (.tar.gz)</span>
+          </a>
+        </div>
+
         <p class="hero-meta">
-          <span>Windows 10 / 11 (64-bit)</span> •
-          <span>Hafif Tek Tıkla Kurulum</span> •
-          <span>Yönetici İzni Gerektirmez</span>
+          <span>Windows 10 / 11</span> •
+          <span>macOS 12+ (Apple Silicon &amp; Intel)</span> •
+          <span>Linux (64-bit)</span>
         </p>
 
         <!-- Real Launcher Main Window Showcase -->
@@ -405,9 +438,10 @@
               <span class="icon">+</span>
             </button>
             <div class="faq-answer">
-              Tüm Minecraft sürümleri, kütüphaneler ve izole profiller standart <code>%APPDATA%\.minecraft</code>
-              dizininde saklanır. Her açılışta yükleme ekranı yeni güncelleme olup olmadığını kontrol eder;
-              güncelleme varsa tek tıkla indirip kendini otomatik günceller.
+              Tüm Minecraft sürümleri, kütüphaneler ve izole profiller sisteminin standart Minecraft dizininde
+              saklanır (Windows'ta <code>%APPDATA%\.minecraft</code>, macOS'ta
+              <code>~/Library/Application Support/minecraft</code>, Linux'ta <code>~/.minecraft</code>). Her
+              açılışta yükleme ekranı yeni güncelleme olup olmadığını kontrol eder ve tek tıkla günceller.
             </div>
           </div>
 
@@ -432,22 +466,77 @@
           <img src="assets/logo.png" alt="Lenos Launcher" />
           <h2>Hemen İndir, Saniyeler İçinde Oyuna Gir</h2>
           <p>
-            Lenos Launcher kurulum sihirbazı yönetici izni gerektirmez, Türkçe arayüzle saniyeler içinde
-            kurulur ve kendini her zaman güncel tutar.
+            Windows, macOS ve Linux için yerel masaüstü paketleri. İşletim sistemini seç, indir ve saniyeler
+            içinde Minecraft dünyana giriş yap.
           </p>
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
-            <a
-              href="#indir"
-              class="btn btn-gold btn-lg"
-              data-direct-download
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span data-dl-label>Windows İçin İndir</span>
-            </a>
+
+          <div class="download-cards">
+            <div class="dl-card" data-os-card="win">
+              <div class="dl-card-head">
+                <span class="dl-card-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.55 10.6 4.5v7.15H3V5.55zm8.6-1.18L21 3v8.65h-9.4V4.37zM3 12.55h7.6v7.12L3 18.6v-6.05zm8.6 0H21V21l-9.4-1.33v-7.12z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Windows</h3>
+                  <span>Windows 10 / 11 (64-bit)</span>
+                </div>
+              </div>
+              <a href="#indir" class="btn btn-gold dl-card-btn" data-direct-download="win">
+                <span data-dl-label>Windows İçin İndir</span>
+              </a>
+              <div class="dl-card-alts">
+                <span>Kurulum Sihirbazı (.exe)</span>
+              </div>
+            </div>
+
+            <div class="dl-card" data-os-card="mac">
+              <div class="dl-card-head">
+                <span class="dl-card-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.99 1.01-3.15-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.9-1.02 3.03 1.09.08 2.2-.54 2.88-1.36z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>macOS</h3>
+                  <span>macOS 12+ (Apple Silicon &amp; Intel)</span>
+                </div>
+              </div>
+              <a href="#indir" class="btn btn-gold dl-card-btn" data-direct-download="mac_arm64">
+                <span data-dl-label>macOS İçin İndir</span>
+              </a>
+              <div class="dl-card-alts">
+                <a href="#indir" data-direct-download="mac_arm64"><span data-dl-label>Apple Silicon (.dmg)</span></a>
+                <span>•</span>
+                <a href="#indir" data-direct-download="mac_x64"><span data-dl-label>Intel (.dmg)</span></a>
+              </div>
+            </div>
+
+            <div class="dl-card" data-os-card="linux">
+              <div class="dl-card-head">
+                <span class="dl-card-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>Linux</h3>
+                  <span>Ubuntu, Fedora, Arch &amp; diğerleri</span>
+                </div>
+              </div>
+              <a href="#indir" class="btn btn-gold dl-card-btn" data-direct-download="linux_appimage">
+                <span data-dl-label>Linux İçin İndir</span>
+              </a>
+              <div class="dl-card-alts">
+                <a href="#indir" data-direct-download="linux_appimage"><span data-dl-label>AppImage</span></a>
+                <span>•</span>
+                <a href="#indir" data-direct-download="linux_tar"><span data-dl-label>Taşınabilir (.tar.gz)</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px;">
             <a
               href="https://discord.gg/3xJuzEvApk"
               class="btn btn-discord btn-lg"

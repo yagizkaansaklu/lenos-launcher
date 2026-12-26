@@ -317,7 +317,44 @@ body {
   align-items: center;
   justify-content: center;
   gap: 14px;
+  margin-bottom: 18px;
+}
+
+.platform-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin-bottom: 16px;
+}
+
+.platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.platform-pill:hover {
+  background: rgba(245, 183, 0, 0.12);
+  border-color: var(--border-gold);
+  color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+.platform-pill.is-detected {
+  background: rgba(245, 183, 0, 0.12);
+  border-color: rgba(245, 183, 0, 0.45);
+  color: var(--gold-bright);
 }
 
 .hero-meta {
@@ -786,7 +823,96 @@ section {
 .cta-box p {
   color: var(--text-secondary);
   max-width: 580px;
-  margin: 0 auto 26px;
+  margin: 0 auto 28px;
+}
+
+/* Multi-Platform Download Cards */
+.download-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.dl-card {
+  background: rgba(14, 13, 21, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dl-card:hover,
+.dl-card.is-detected {
+  border-color: var(--border-gold);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(245, 183, 0, 0.08);
+}
+
+.dl-card:hover {
+  transform: translateY(-2px);
+}
+
+.dl-card-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.dl-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(245, 183, 0, 0.12);
+  border: 1px solid rgba(245, 183, 0, 0.28);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dl-card-head h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.dl-card-head span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.dl-card-btn {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.94rem;
+}
+
+.dl-card-alts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dl-card-alts a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.dl-card-alts a:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
 }
 
 .hash-box {
@@ -895,6 +1021,10 @@ footer {
 @media (max-width: 960px) {
   .features-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .download-cards {
+    grid-template-columns: 1fr;
+    max-width: 440px;
   }
   .stats-strip {
     grid-template-columns: repeat(2, 1fr);
